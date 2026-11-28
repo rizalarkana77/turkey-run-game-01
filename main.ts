@@ -4,6 +4,10 @@
 // the summary the judge reads, with the vendored make.fun library.
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// The game itself lives in game/ (canvas runner, no assets, no
+// network). This entrypoint only validates and packages it, so the
+// dossier the judge reads always matches the playable build.
 
 import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
