@@ -9,7 +9,7 @@
 // network). This entrypoint only validates and packages it, so the
 // dossier the judge reads always matches the playable build.
 
-import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -61,8 +61,9 @@ cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
+const dossierPath = join(out, 'dossier.json');
 writeFileSync(
-  join(out, 'dossier.json'),
+  dossierPath,
   buildDossier(out, {
     text_max_bytes: 163840,
     screenshots: { max: 4, max_bytes: 262144 },
@@ -71,3 +72,15 @@ writeFileSync(
     game_path_max_bytes: 1000,
   }),
 );
+
+// Verify the artifact we just handed in: a dossier that is missing,
+// empty, or not valid JSON would be refused by the gate anyway —
+// fail here with a clear message instead of shipping it silently.
+const dossierBytes = statSync(dossierPath).size;
+if (dossierBytes === 0) fail('dossier.json was written empty (0 bytes)');
+try {
+  JSON.parse(readFileSync(dossierPath, 'utf8'));
+} catch (err) {
+  fail('dossier.json is not valid JSON: ' + err.message);
+}
+console.log('FEATHER FUGITIVE entry packaged: dossier.json ' + dossierBytes + ' bytes, valid JSON.');
