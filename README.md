@@ -1,5 +1,9 @@
 # Feather Fugitive — The Great Thanksgiving Jailbreak
 
+![make.fun](https://make.fun/badge/turkey-run-game-01.svg)
+![rank](https://make.fun/badge/turkey-run-game-01/rizalarkana77/turkey-run-game-01/rank.svg)
+![reward](https://make.fun/badge/turkey-run-game-01/rizalarkana77/turkey-run-game-01/reward.svg)
+
 **Topics:** `makefun` · `game` · `javascript` · `html5` · `canvas` · `thanksgiving` · `turkey` · `runner`
 
 You are the turkey. The farmer wants you on the table.
